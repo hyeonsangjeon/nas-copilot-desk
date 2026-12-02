@@ -1,0 +1,18 @@
+{
+  "name": "NAS Copilot Desk",
+  "short_name": "Copilot Desk",
+  "description": "Self-hosted multi-agent mobile and desktop control plane with pre-execution approval firewall and isolated Git worktrees.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c1115",
+  "theme_color": "#0c1115",
+  "icons": [
+    {
+      "src": "/desk-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

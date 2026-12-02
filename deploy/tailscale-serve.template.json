@@ -1,0 +1,45 @@
+{
+  "_notes": {
+    "purpose": "Tailnet-only Tailscale Serve reference configuration for NAS Copilot Desk.",
+    "replace_host": "Replace your-device.your-tailnet.ts.net with your Tailscale MagicDNS hostname.",
+    "replace_socket": "Replace /srv/nas-copilot-desk/runtime/desk.sock with your host bind-mounted runtime socket path (for example /volume1/docker/nas-copilot-desk/runtime/desk.sock on Synology DSM).",
+    "origins": {
+      "443": "Main Desk application origin (DESK_PUBLIC_ORIGIN=https://your-device.your-tailnet.ts.net).",
+      "8443": "Isolated Preview Hub origin (DESK_PREVIEW_ORIGIN=https://your-device.your-tailnet.ts.net:8443)."
+    },
+    "apply_commands": [
+      "tailscale serve --bg --https=443 unix:/srv/nas-copilot-desk/runtime/desk.sock",
+      "tailscale serve --bg --https=8443 unix:/srv/nas-copilot-desk/runtime/desk.sock",
+      "tailscale serve status --json"
+    ],
+    "security": "AllowFunnel MUST remain false on every host. Never expose NAS Copilot Desk via Tailscale Funnel or router port forwarding."
+  },
+  "TCP": {
+    "443": {
+      "HTTPS": true
+    },
+    "8443": {
+      "HTTPS": true
+    }
+  },
+  "Web": {
+    "your-device.your-tailnet.ts.net:443": {
+      "Handlers": {
+        "/": {
+          "Proxy": "unix:/srv/nas-copilot-desk/runtime/desk.sock"
+        }
+      }
+    },
+    "your-device.your-tailnet.ts.net:8443": {
+      "Handlers": {
+        "/": {
+          "Proxy": "unix:/srv/nas-copilot-desk/runtime/desk.sock"
+        }
+      }
+    }
+  },
+  "AllowFunnel": {
+    "your-device.your-tailnet.ts.net:443": false,
+    "your-device.your-tailnet.ts.net:8443": false
+  }
+}

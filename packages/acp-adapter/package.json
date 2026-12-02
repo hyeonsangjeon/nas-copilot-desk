@@ -1,0 +1,14 @@
+{
+  "name": "@nas-copilot-desk/acp-adapter",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@nas-copilot-desk/core": "file:../core",
+    "@agentclientprotocol/sdk": "^1.2.1"
+  }
+}
+

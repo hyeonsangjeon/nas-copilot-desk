@@ -1,0 +1,43 @@
+{
+  "name": "nas-copilot-desk",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@10.9.8",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "tsc -b && vite build --config apps/web/vite.config.ts",
+    "dev:server": "tsx apps/server/src/index.ts",
+    "dev:web": "vite --host 127.0.0.1 --config apps/web/vite.config.ts",
+    "lint": "node scripts/check-oss-hygiene.mjs",
+    "start:server": "node apps/server/dist/index.js",
+    "test": "node --test --import tsx packages/**/*.test.ts apps/web/src/**/*.test.ts",
+    "test:integration": "node --test --import tsx apps/server/src/**/*.test.ts",
+    "typecheck": "tsc -b --pretty false",
+    "smoke:acp": "node --import tsx scripts/acp-smoke.ts"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "^1.2.1",
+    "lucide-react": "^0.468.0",
+    "oauth4webapi": "^3.8.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "web-push": "^3.6.7",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.14",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/web-push": "^3.6.4",
+    "@types/ws": "^8.5.12",
+    "@vitejs/plugin-react": "^6.0.3",
+    "playwright": "^1.61.1",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "vite": "^8.1.5"
+  }
+}
